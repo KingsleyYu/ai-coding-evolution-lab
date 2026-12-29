@@ -1,0 +1,20 @@
+{
+  "version": "2.0",
+  "globalEntry": "AGENTS.md",
+  "alwaysInclude": ["src/shared/SPEC.md"],
+  "ignoreByDefault": ["adr/**"],
+  "pages": {
+    "home": {
+      "specPath": "src/pages/home/SPEC.md",
+      "triggers": ["首页", "banner", "主推", "分类入口", "home"]
+    },
+    "list": {
+      "specPath": "src/pages/list/SPEC.md",
+      "triggers": ["列表", "筛选", "排序", "升序", "降序", "搜索", "list", "sort", "filter"]
+    },
+    "detail": {
+      "specPath": "src/pages/detail/SPEC.md",
+      "triggers": ["详情", "加购", "购物车", "规格", "秒杀", "售罄", "detail", "sku", "cart"]
+    }
+  }
+}

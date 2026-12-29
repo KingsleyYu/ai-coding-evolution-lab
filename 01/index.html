@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aura 生活美学商城 Stage 01 — 演示扁平增量 Spec 堆积导致的跨页断链与价格渲染 Bug" />
+  <title>Aura Mall (Stage 01: 扁平 Spec 堆积故障现场)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/home">AURA MALL · Stage 01</a>
+    <nav class="top-nav">
+      <a href="#/home">首页</a>
+      <a href="#/list?category=all">全部商品</a>
+      <span class="vip-pill">VIP 已开启</span>
+      <span class="cart-pill" id="header-cart-badge">购物车 (0)</span>
+    </nav>
+  </header>
+  <div class="alert-banner">
+    ⚠️ Stage 01 故障体验：点击首页「极简数码」会发现列表页未筛选（<code>?cat=</code> vs <code>?category=</code> 冲突）；点进音箱或售罄秒杀台灯详情页会看到浮点尾差价格与 0 库存仍可加购。
+  </div>
+  <main id="app-root" class="container"></main>
+  <script type="module">
+    import { createMallAppStage01 } from "./src/mall_app.js";
+    const app = createMallAppStage01({ isVip: true });
+    const root = document.getElementById("app-root");
+    const badge = document.getElementById("header-cart-badge");
+
+    function syncView() {
+      const view = app.navigate(window.location.hash || "#/home");
+      root.innerHTML = view.html;
+      badge.textContent = `购物车 (${app.state.cartCount})`;
+      const addBtn = document.getElementById("btn-add-cart");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          app.addToCart(addBtn.dataset.id);
+          badge.textContent = `购物车 (${app.state.cartCount})`;
+        });
+      }
+    }
+    window.addEventListener("hashchange", syncView);
+    syncView();
+  </script>
+</body>
+</html>

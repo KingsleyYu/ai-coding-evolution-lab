@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aura 生活美学商城 Stage 02 — 渐进式状态 Spec 修复了路由断链，但仍存在原地排序污染与购物车角标失步隐患" />
+  <title>Aura Mall (Stage 02: 渐进式状态 Spec 版)</title>
+  <link rel="stylesheet" href="../01/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/home">AURA MALL · Stage 02</a>
+    <nav class="top-nav">
+      <a href="#/home">首页</a>
+      <a href="#/list?category=all">全部商品</a>
+      <a href="#/list?category=all&sort=price_asc">价格升序</a>
+      <span class="cart-pill" id="header-cart-badge">购物车 (0)</span>
+    </nav>
+  </header>
+  <div class="alert-banner">
+    ℹ️ Stage 02 体验：首页分类跳列表页已打通，但点过「价格升序」再回「首页」会发现主推顺序被污染，且详情页加购后右上角购物车角标不刷新。
+  </div>
+  <main id="app-root" class="container"></main>
+  <script type="module">
+    import { createMallAppStage02 } from "./src/mall_app.js";
+    const app = createMallAppStage02({ isVip: true });
+    const root = document.getElementById("app-root");
+    const badge = document.getElementById("header-cart-badge");
+
+    function syncView() {
+      const view = app.navigate(window.location.hash || "#/home");
+      root.innerHTML = view.html;
+      badge.textContent = view.headerBadge;
+      const btn = document.getElementById("btn-add-cart");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          app.clickAddToCart(btn.dataset.id);
+          badge.textContent = app.navigate(window.location.hash).headerBadge;
+        });
+      }
+    }
+    window.addEventListener("hashchange", syncView);
+    syncView();
+  </script>
+</body>
+</html>

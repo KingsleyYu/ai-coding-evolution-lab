@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aura 生活美学商城 Stage 04 — 支持三页面流转与多规格子 SKU 实时联动、库存上限封顶的生产级商城" />
+  <title>Aura Mall (Stage 04: 独立验证工厂终审版)</title>
+  <link rel="stylesheet" href="../../01/styles.css" />
+  <style>
+    .sku-active {
+      border-color: var(--accent-warm) !important;
+      color: var(--accent-warm) !important;
+      font-weight: 700;
+      background: hsl(18, 80%, 96%) !important;
+    }
+    .empty-state {
+      padding: 36px;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/home">AURA MALL · Stage 04 Factory Verified</a>
+    <nav class="top-nav">
+      <a href="#/home">首页</a>
+      <a href="#/list?category=all">全部商品</a>
+      <span class="vip-pill">VIP 9折已激活</span>
+      <span class="cart-pill" id="header-cart-badge">购物车 (0)</span>
+    </nav>
+  </header>
+  <main id="app-root" class="container"></main>
+  <script type="module">
+    import { createProductionMallApp } from "./src/mall_production_app.js";
+    const app = createProductionMallApp({ isVip: true });
+    const root = document.getElementById("app-root");
+    const badge = document.getElementById("header-cart-badge");
+
+    function syncView() {
+      const view = app.navigate(window.location.hash || "#/home");
+      root.innerHTML = view.html;
+      badge.textContent = view.headerBadge;
+      const btn = document.getElementById("btn-add-cart");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          app.clickAddToCart(btn.dataset.productId, btn.dataset.skuId);
+          syncView();
+        });
+      }
+    }
+    window.addEventListener("hashchange", syncView);
+    syncView();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Spec-Kit / OpenSpec 风格前端工程配置（Stage 01）
+version: "1.0"
+project: "aura-mall-web"
+pages: ["home", "list", "detail"]
+workflow:
+  phases: ["specify", "plan", "tasks", "implement"]
+context_strategy:
+  # 早期做法：每次开发新前端需求时，把 specs/ 下所有历史文档全量塞进 AI 上下文
+  include_all_specs: true
+  specs_dir: "./specs"

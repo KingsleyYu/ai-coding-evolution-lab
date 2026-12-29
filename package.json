@@ -1,0 +1,13 @@
+{
+  "name": "ai-coding-frontend-mall-evolution-lab",
+  "version": "1.0.0",
+  "description": "AI Coding 研发范式演进实验室（前端三页面商城：首页 -> 商品列表页 -> 商品详情页，01 到 04 四阶段对比）",
+  "type": "module",
+  "scripts": {
+    "compare": "node run_comparison.mjs",
+    "stage01": "node 01/diagnose_stage01.mjs",
+    "stage02": "node 02/run_stage02_demo.mjs",
+    "stage03": "node 03/run_harness.mjs",
+    "stage04": "node 04/run_verification_factory.mjs"
+  }
+}

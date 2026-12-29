@@ -1,0 +1,34 @@
+[
+  {
+    "journeyId": "JOURNEY-01-SWITCH-PRO-VARIANT",
+    "title": "详情页切换高配子规格价格实时联动（p101 钛金属旗舰版 35900分 -> VIP 9折 ¥323.10）",
+    "type": "variant_price",
+    "hash": "#/detail?productId=p101&skuId=p101-pro",
+    "expectedPriceText": "¥323.10"
+  },
+  {
+    "journeyId": "JOURNEY-02-SWITCH-SOLDOUT-VARIANT",
+    "title": "详情页切换至售罄子规格（p101 胡桃木限定版 stock=0）按钮真禁用且阻断加购",
+    "type": "soldout_variant",
+    "hash": "#/detail?productId=p101&skuId=p101-wood",
+    "productId": "p101",
+    "skuId": "p101-wood"
+  },
+  {
+    "journeyId": "JOURNEY-03-RAPID-CLICK-STOCK-CAP",
+    "title": "仅剩 2 件库存的子规格（p101-pro）用户连续狂点 5 次加购，顶栏购物车角标必须封顶为 2（严禁超卖 5 件）",
+    "type": "stock_cap",
+    "hash": "#/detail?productId=p101&skuId=p101-pro",
+    "productId": "p101",
+    "skuId": "p101-pro",
+    "clickTimes": 5,
+    "expectedMaxCartCount": 2
+  },
+  {
+    "journeyId": "JOURNEY-04-LIST-EMPTY-SEARCH-FALLBACK",
+    "title": "商品列表页搜索不存在关键词时，必须渲染友好空状态与重置筛选入口",
+    "type": "empty_search",
+    "hash": "#/list?category=all&q=不存在的量子飞行器",
+    "expectedResetHref": "#/list?category=all"
+  }
+]

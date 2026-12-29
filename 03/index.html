@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aura 生活美学商城 Stage 03 — 经过前端确定性 Harness 验证的纯净三页面商城" />
+  <title>Aura Mall (Stage 03: Harness 验证通过纯净版)</title>
+  <link rel="stylesheet" href="../01/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/home">AURA MALL · Stage 03 Verified</a>
+    <nav class="top-nav">
+      <a href="#/home">首页</a>
+      <a href="#/list?category=all">全部商品</a>
+      <span class="vip-pill">VIP 9折已激活</span>
+      <span class="cart-pill" id="header-cart-badge">购物车 (0)</span>
+    </nav>
+  </header>
+  <main id="app-root" class="container"></main>
+  <script type="module">
+    import { createVerifiedMallApp } from "./src/pages/mall_verified_app.js";
+    const app = createVerifiedMallApp({ isVip: true });
+    const root = document.getElementById("app-root");
+    const badge = document.getElementById("header-cart-badge");
+
+    function syncView() {
+      const view = app.navigate(window.location.hash || "#/home");
+      root.innerHTML = view.html;
+      badge.textContent = view.headerBadge;
+      const btn = document.getElementById("btn-add-cart");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          app.clickAddToCart(btn.dataset.id);
+          badge.textContent = app.navigate(window.location.hash).headerBadge;
+        });
+      }
+    }
+    window.addEventListener("hashchange", syncView);
+    syncView();
+  </script>
+</body>
+</html>
